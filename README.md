@@ -45,10 +45,10 @@ This prototype has no login, shared team workspace, server-side review history, 
 ### Start the app
 
 1. Clone or download this project, then open its folder in Terminal.
-2. Install dependencies:
+2. Install the locked dependencies:
 
    ```bash
-   npm install
+   npm ci
    ```
 
 3. Create your local environment file:
@@ -76,3 +76,15 @@ npm start
 ```
 
 The Node server serves the built frontend and inference endpoint on port `3001` by default. Set `PORT` in `.env` to change it.
+
+## Verify a change
+
+```bash
+npm ci
+npm test
+npm run build
+```
+
+The API tests use local HTTP requests and a stubbed inference service. They cover valid detections, a valid empty result, malformed model output, upload limits, and upstream errors without using a Roboflow key or credits. The server rejects malformed model responses instead of reporting that no objects were detected. GitHub Actions runs these checks with Node.js 22 on pull requests and pushes to `main`.
+
+The tests do not exercise live model inference or the browser's image annotation renderer.

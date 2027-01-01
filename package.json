@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "concurrently -k -n API,WEB -c blue,green \"node --env-file=.env server.mjs\" \"vite --host 127.0.0.1\"",
+    "test": "node --test",
     "build": "tsc --noEmit && vite build",
     "start": "node --env-file=.env server.mjs"
   },
